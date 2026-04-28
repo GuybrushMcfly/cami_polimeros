@@ -39,4 +39,13 @@ npm run build
 
 You can preview the production build with `npm run preview`.
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+## Deploy en Vercel
+
+El proyecto usa `@sveltejs/adapter-vercel`.
+
+Build settings:
+
+- Framework preset: `SvelteKit`
+- Build command: `npm run build`
+- Install command: `npm install`
+- Output directory: default
