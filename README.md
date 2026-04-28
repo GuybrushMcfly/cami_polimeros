@@ -41,11 +41,12 @@ You can preview the production build with `npm run preview`.
 
 ## Deploy en Vercel
 
-El proyecto usa `@sveltejs/adapter-vercel`.
+El proyecto esta preparado como sitio estatico con `@sveltejs/adapter-static`.
 
 Build settings:
 
-- Framework preset: `SvelteKit`
 - Build command: `npm run build`
 - Install command: `npm install`
-- Output directory: default
+- Output directory: `build`
+
+El archivo `vercel.json` ya deja esos valores configurados.

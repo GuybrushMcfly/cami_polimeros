@@ -113,6 +113,7 @@ Pantalla principal del disenador:
 - lista de piezas requeridas;
 - busqueda de sugerencia;
 - preview visual del acomodo;
+- edición manual simple del acomodo: mover piezas dentro de la plancha/remanente y rotarlas;
 - alternativas ordenadas por desperdicio;
 - accion para generar pedido.
 
@@ -240,6 +241,15 @@ La simulacion sera simple y visual, implementada en TypeScript:
 
 La UI debe mostrar un rectangulo de la plancha/remanente con las piezas ubicadas encima. Debe indicar si alguna pieza fue rotada.
 
+En la pantalla de diseño, la simulación puede editarse manualmente de forma simple:
+
+- arrastrar piezas dentro de la plancha/remanente;
+- rotar piezas;
+- mantener las piezas dentro de los límites de la pieza de stock;
+- marcar visualmente superposiciones entre piezas.
+
+La edición manual guarda la posición elegida en el pedido de corte. No recalcula remanentes geométricos perfectos.
+
 ### Remanentes sugeridos
 
 La simulacion genera hasta dos remanentes simples:
@@ -248,6 +258,8 @@ La simulacion genera hasta dos remanentes simples:
 - sobrante inferior.
 
 Estos remanentes son una sugerencia, no la verdad final. El cortador puede editar medidas, marcar bueno/malo o descartar antes de finalizar.
+
+Si el diseñador movió piezas manualmente, los remanentes siguen siendo una estimación. La confirmación real queda en la pantalla del cortador.
 
 ### Arquitectura SvelteKit
 

@@ -8,7 +8,7 @@
 	import { findStockSuggestions } from '$lib/domain/stock-selection';
 	import { cutOrdersStore } from '$lib/stores/cut-orders';
 	import { stockStore } from '$lib/stores/stock';
-	import type { CutOrder, MaterialId, RequiredPiece } from '$lib/types';
+	import type { CutOrder, CutSimulation, MaterialId, RequiredPiece } from '$lib/types';
 
 	let jobName = $state('Trabajo demo');
 	let materialId = $state<MaterialId>('material-1');
@@ -18,6 +18,8 @@
 		{ id: 'req-demo-2', label: 'Pieza B', lengthMm: 450, widthMm: 180, quantity: 1 }
 	]);
 	let created = $state(false);
+	let editedSimulation = $state<CutSimulation | null>(null);
+	let loadedSimulationKey = $state('');
 
 	const suggestions = $derived(findStockSuggestions($stockStore, materialId, pieces));
 	const selectedSuggestion = $derived(
@@ -31,6 +33,21 @@
 			!suggestions.some((suggestion) => suggestion.stockPiece.id === selectedStockPieceId)
 		) {
 			selectedStockPieceId = suggestions[0].stockPiece.id;
+		}
+	});
+
+	$effect(() => {
+		if (!selectedSuggestion) {
+			editedSimulation = null;
+			loadedSimulationKey = '';
+			return;
+		}
+
+		const key = `${selectedSuggestion.stockPiece.id}-${pieces.map((piece) => `${piece.id}:${piece.lengthMm}:${piece.widthMm}:${piece.quantity}`).join('|')}`;
+
+		if (loadedSimulationKey !== key) {
+			loadedSimulationKey = key;
+			editedSimulation = structuredClone(selectedSuggestion.simulation);
 		}
 	});
 
@@ -56,7 +73,7 @@
 	}
 
 	function createOrder() {
-		if (!selectedSuggestion) return;
+		if (!selectedSuggestion || !editedSimulation) return;
 
 		const order: CutOrder = {
 			id: makeId('order'),
@@ -64,7 +81,7 @@
 			materialId,
 			stockPieceId: selectedSuggestion.stockPiece.id,
 			requiredPieces: pieces,
-			simulation: selectedSuggestion.simulation,
+			simulation: editedSimulation,
 			status: 'pendiente',
 			createdAt: new Date().toISOString()
 		};
@@ -84,7 +101,7 @@
 		<button
 			type="button"
 			class="min-h-11 rounded-md bg-emerald-900 px-5 text-sm font-black text-white disabled:cursor-not-allowed disabled:bg-stone-300"
-			disabled={!selectedSuggestion}
+			disabled={!selectedSuggestion || !editedSimulation}
 			onclick={createOrder}
 		>
 			Generar pedido
@@ -188,8 +205,10 @@
 			{#if selectedSuggestion}
 				<CutPreview
 					stockPiece={selectedSuggestion.stockPiece}
-					simulation={selectedSuggestion.simulation}
+					simulation={editedSimulation ?? selectedSuggestion.simulation}
 					maxHeight={330}
+					editable
+					onChange={(next) => (editedSimulation = next)}
 				/>
 			{/if}
 		</div>
