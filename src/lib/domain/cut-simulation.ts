@@ -1,6 +1,12 @@
 import { calculateAreaCm2 } from '$lib/domain/area';
 import { makeId } from '$lib/domain/ids';
-import type { CutSimulation, PlacedPiece, RequiredPiece, StockPiece, SuggestedRemnant } from '$lib/types';
+import type {
+	CutSimulation,
+	PlacedPiece,
+	RequiredPiece,
+	StockPiece,
+	SuggestedRemnant
+} from '$lib/types';
 
 type ExpandedPiece = {
 	requiredPieceId: string;
@@ -10,7 +16,10 @@ type ExpandedPiece = {
 	areaCm2: number;
 };
 
-export function simulateCut(stockPiece: StockPiece, requiredPieces: RequiredPiece[]): CutSimulation {
+export function simulateCut(
+	stockPiece: StockPiece,
+	requiredPieces: RequiredPiece[]
+): CutSimulation {
 	const pieces = expandRequiredPieces(requiredPieces).sort((a, b) => b.areaCm2 - a.areaCm2);
 	const placedPieces: PlacedPiece[] = [];
 	let cursorX = 0;
@@ -122,7 +131,10 @@ function fitsAt(
 	return xMm + lengthMm <= stockPiece.lengthMm && yMm + widthMm <= stockPiece.widthMm;
 }
 
-function suggestRemnants(stockPiece: StockPiece, bounds: CutSimulation['bounds']): SuggestedRemnant[] {
+function suggestRemnants(
+	stockPiece: StockPiece,
+	bounds: CutSimulation['bounds']
+): SuggestedRemnant[] {
 	const remnants: SuggestedRemnant[] = [];
 	const rightLength = stockPiece.lengthMm - bounds.lengthMm;
 	const rightWidth = bounds.widthMm;

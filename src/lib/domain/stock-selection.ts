@@ -24,8 +24,7 @@ export function findStockSuggestions(
 	return getAvailableStock(stock, materialId)
 		.map((stockPiece) => {
 			const simulation = simulateCut(stockPiece, requiredPieces);
-			const utilization =
-				stockPiece.areaCm2 > 0 ? simulation.usedAreaCm2 / stockPiece.areaCm2 : 0;
+			const utilization = stockPiece.areaCm2 > 0 ? simulation.usedAreaCm2 / stockPiece.areaCm2 : 0;
 
 			return {
 				stockPiece,

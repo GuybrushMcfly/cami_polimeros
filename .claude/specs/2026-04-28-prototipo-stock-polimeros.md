@@ -43,11 +43,11 @@ Un motor completo de nesting, cutting stock o bin packing 2D podria encontrar me
 
 Para la demo no hace falta. Usar estado local y `localStorage` permite avanzar mas rapido, mostrar el flujo completo y mantener una estructura que luego pueda migrarse a una API o base de datos.
 
-## Diseno
+## Diseño
 
 ### Flujo general
 
-#### Disenador
+#### Diseñador
 
 1. Entra a la pantalla de diseno de trabajo.
 2. Carga el nombre del trabajo.
@@ -99,10 +99,12 @@ Vista de consulta con filtros por:
 - material;
 - tipo: plancha o remanente;
 - estado/disponibilidad.
+- dimensiones minimas: "necesito algo de al menos largo x ancho";
+- opción para permitir o no rotación en la búsqueda por dimensiones.
 
 En mobile se muestran tarjetas. En desktop puede usarse una tabla mas densa.
 
-#### Disenar trabajo
+#### Diseñar trabajo
 
 Pantalla principal del disenador:
 
@@ -221,7 +223,7 @@ type CutOrder = {
   - los remanentes buenos se crean como nuevas piezas disponibles;
   - los remanentes malos no cuentan como stock disponible.
 
-### Simulacion de corte
+### Simulación de corte
 
 La simulacion sera simple y visual, implementada en TypeScript:
 

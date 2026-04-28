@@ -8,7 +8,9 @@
 	}>();
 
 	function updatePiece(id: string, patch: Partial<RequiredPiece>) {
-		onChange(pieces.map((piece) => (piece.id === id ? { ...piece, ...patch } : piece)));
+		onChange(
+			pieces.map((piece: RequiredPiece) => (piece.id === id ? { ...piece, ...patch } : piece))
+		);
 	}
 
 	function addPiece() {
@@ -25,7 +27,7 @@
 	}
 
 	function removePiece(id: string) {
-		onChange(pieces.filter((piece) => piece.id !== id));
+		onChange(pieces.filter((piece: RequiredPiece) => piece.id !== id));
 	}
 </script>
 
@@ -42,8 +44,10 @@
 	</div>
 
 	<div class="grid gap-3">
-		{#each pieces as piece}
-			<div class="grid gap-3 rounded-md border border-stone-200 bg-white p-3 shadow-sm md:grid-cols-[1fr_120px_120px_100px_auto] md:items-end">
+		{#each pieces as piece (piece.id)}
+			<div
+				class="grid gap-3 rounded-md border border-stone-200 bg-white p-3 shadow-sm md:grid-cols-[1fr_120px_120px_100px_auto] md:items-end"
+			>
 				<label class="grid gap-1 text-sm font-semibold text-stone-700">
 					<span>Nombre</span>
 					<input
@@ -59,7 +63,8 @@
 						min="1"
 						class="min-h-11 rounded-md border border-stone-300 px-3 text-base"
 						value={piece.lengthMm}
-						oninput={(event) => updatePiece(piece.id, { lengthMm: Number(event.currentTarget.value) })}
+						oninput={(event) =>
+							updatePiece(piece.id, { lengthMm: Number(event.currentTarget.value) })}
 					/>
 				</label>
 				<label class="grid gap-1 text-sm font-semibold text-stone-700">
@@ -69,7 +74,8 @@
 						min="1"
 						class="min-h-11 rounded-md border border-stone-300 px-3 text-base"
 						value={piece.widthMm}
-						oninput={(event) => updatePiece(piece.id, { widthMm: Number(event.currentTarget.value) })}
+						oninput={(event) =>
+							updatePiece(piece.id, { widthMm: Number(event.currentTarget.value) })}
 					/>
 				</label>
 				<label class="grid gap-1 text-sm font-semibold text-stone-700">
@@ -79,7 +85,8 @@
 						min="1"
 						class="min-h-11 rounded-md border border-stone-300 px-3 text-base"
 						value={piece.quantity}
-						oninput={(event) => updatePiece(piece.id, { quantity: Number(event.currentTarget.value) })}
+						oninput={(event) =>
+							updatePiece(piece.id, { quantity: Number(event.currentTarget.value) })}
 					/>
 				</label>
 				<button

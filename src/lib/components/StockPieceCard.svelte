@@ -9,10 +9,12 @@
 <article class="rounded-md border border-stone-200 bg-white p-4 shadow-sm">
 	<div class="flex items-start justify-between gap-3">
 		<div>
-			<p class="text-xs font-bold uppercase tracking-wide text-emerald-700">
+			<p class="text-xs font-bold tracking-wide text-emerald-700 uppercase">
 				{getMaterialName(piece.materialId)}
 			</p>
-			<h3 class="mt-1 text-base font-black text-stone-950">{formatMeasure(piece.lengthMm, piece.widthMm)}</h3>
+			<h3 class="mt-1 text-base font-black text-stone-950">
+				{formatMeasure(piece.lengthMm, piece.widthMm)}
+			</h3>
 		</div>
 		<span
 			class={[
@@ -25,7 +27,7 @@
 	</div>
 
 	<div class={['mt-4 grid gap-2 text-sm text-stone-600', compact ? 'grid-cols-1' : 'grid-cols-2']}>
-		<p><strong class="text-stone-950">Area:</strong> {formatArea(piece.areaCm2)}</p>
+		<p><strong class="text-stone-950">Área:</strong> {formatArea(piece.areaCm2)}</p>
 		<p><strong class="text-stone-950">Estado:</strong> {piece.status}</p>
 		<p><strong class="text-stone-950">Stock:</strong> {piece.availability}</p>
 	</div>
