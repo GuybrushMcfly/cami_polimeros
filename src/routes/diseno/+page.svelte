@@ -9,6 +9,7 @@
 	import { cutOrdersStore } from '$lib/stores/cut-orders';
 	import { stockStore } from '$lib/stores/stock';
 	import type { CutOrder, CutSimulation, MaterialId, RequiredPiece } from '$lib/types';
+	import { Plus, Scissors } from 'lucide-svelte';
 
 	let jobName = $state('Trabajo demo');
 	let materialId = $state<MaterialId>('material-1');
@@ -92,114 +93,107 @@
 	}
 </script>
 
-<section class="mx-auto grid max-w-6xl gap-4">
-	<div class="flex items-end justify-between gap-6">
+<section class="grid gap-5">
+	<div class="flex flex-wrap items-end justify-between gap-3">
 		<div>
-			<p class="text-sm font-bold tracking-wide text-emerald-700 uppercase">Diseñador</p>
-			<h2 class="text-3xl font-black text-stone-950">Diseñar trabajo</h2>
+			<p class="app-kicker">Diseñador</p>
+			<h2 class="app-title">Diseñar trabajo</h2>
 		</div>
 		<button
 			type="button"
-			class="min-h-11 rounded-md bg-emerald-900 px-5 text-sm font-black text-white disabled:cursor-not-allowed disabled:bg-stone-300"
+			class="app-button-primary"
 			disabled={!selectedSuggestion || !editedSimulation}
 			onclick={createOrder}
 		>
+			<Scissors size={18} />
 			Generar pedido
 		</button>
 	</div>
 
-	<div
-		class="grid grid-cols-[1fr_220px] gap-4 rounded-md border border-stone-200 bg-white p-4 shadow-sm"
-	>
-		<label class="grid gap-1 text-sm font-semibold text-stone-700">
+	<div class="app-panel grid gap-4 p-4 lg:grid-cols-[1fr_260px]">
+		<label class="app-label">
 			<span>Nombre del trabajo</span>
-			<input
-				bind:value={jobName}
-				class="h-10 rounded-md border border-stone-300 px-3 text-sm text-stone-950"
-			/>
+			<input bind:value={jobName} class="app-input" />
 		</label>
 		<MaterialSelect bind:value={materialId} />
 	</div>
 
-	<div class="grid grid-cols-[minmax(0,1fr)_340px] items-start gap-4">
+	<div class="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_360px]">
 		<div class="grid gap-4">
-			<div class="rounded-md border border-stone-200 bg-white p-4 shadow-sm">
-				<div class="mb-3 flex items-center justify-between gap-3">
-					<h3 class="text-lg font-black text-stone-950">Piezas necesarias</h3>
-					<button
-						type="button"
-						class="h-9 rounded-md bg-stone-900 px-3 text-sm font-bold text-white hover:bg-stone-700"
-						onclick={addPiece}
-					>
+			<div class="app-panel overflow-hidden">
+				<div class="flex items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 px-4 py-3">
+					<h3 class="text-lg font-black text-slate-950 uppercase">Piezas necesarias</h3>
+					<button type="button" class="app-button-secondary" onclick={addPiece}>
+						<Plus size={16} />
 						Agregar
 					</button>
 				</div>
 
-				<table class="w-full table-fixed border-collapse text-sm">
-					<thead>
-						<tr
-							class="border-b border-stone-200 text-left text-xs font-black text-stone-500 uppercase"
-						>
-							<th class="py-2 pr-2">Nombre</th>
-							<th class="w-28 px-2">Largo</th>
-							<th class="w-28 px-2">Ancho</th>
-							<th class="w-24 px-2">Cant.</th>
-							<th class="w-24 pl-2"></th>
-						</tr>
-					</thead>
-					<tbody>
-						{#each pieces as piece (piece.id)}
-							<tr class="border-b border-stone-100 last:border-0">
-								<td class="py-2 pr-2">
-									<input
-										class="h-9 w-full rounded-md border border-stone-300 px-2 text-sm"
-										value={piece.label}
-										oninput={(event) => updatePiece(piece.id, { label: event.currentTarget.value })}
-									/>
-								</td>
-								<td class="px-2 py-2">
-									<input
-										type="number"
-										min="1"
-										class="h-9 w-full rounded-md border border-stone-300 px-2 text-sm"
-										value={piece.lengthMm}
-										oninput={(event) =>
-											updatePiece(piece.id, { lengthMm: Number(event.currentTarget.value) })}
-									/>
-								</td>
-								<td class="px-2 py-2">
-									<input
-										type="number"
-										min="1"
-										class="h-9 w-full rounded-md border border-stone-300 px-2 text-sm"
-										value={piece.widthMm}
-										oninput={(event) =>
-											updatePiece(piece.id, { widthMm: Number(event.currentTarget.value) })}
-									/>
-								</td>
-								<td class="px-2 py-2">
-									<input
-										type="number"
-										min="1"
-										class="h-9 w-full rounded-md border border-stone-300 px-2 text-sm"
-										value={piece.quantity}
-										oninput={(event) =>
-											updatePiece(piece.id, { quantity: Number(event.currentTarget.value) })}
-									/>
-								</td>
-								<td class="py-2 pl-2">
-									<button
-										type="button"
-										class="h-9 w-full rounded-md border border-stone-300 text-xs font-bold text-stone-700 hover:bg-stone-100"
-										onclick={() => removePiece(piece.id)}
-									>
-										Quitar
-									</button>
-								</td>
+				<div class="overflow-x-auto">
+					<table class="app-table min-w-[720px]">
+						<thead>
+							<tr>
+								<th>Nombre</th>
+								<th class="w-32">Largo</th>
+								<th class="w-32">Ancho</th>
+								<th class="w-28">Cant.</th>
+								<th class="w-28"></th>
 							</tr>
-						{/each}
-					</tbody>
-				</table>
+						</thead>
+						<tbody>
+							{#each pieces as piece (piece.id)}
+								<tr>
+									<td>
+										<input
+											class="app-input w-full"
+											value={piece.label}
+											oninput={(event) => updatePiece(piece.id, { label: event.currentTarget.value })}
+										/>
+									</td>
+									<td>
+										<input
+											type="number"
+											min="1"
+											class="app-input w-full"
+											value={piece.lengthMm}
+											oninput={(event) =>
+												updatePiece(piece.id, { lengthMm: Number(event.currentTarget.value) })}
+										/>
+									</td>
+									<td>
+										<input
+											type="number"
+											min="1"
+											class="app-input w-full"
+											value={piece.widthMm}
+											oninput={(event) =>
+												updatePiece(piece.id, { widthMm: Number(event.currentTarget.value) })}
+										/>
+									</td>
+									<td>
+										<input
+											type="number"
+											min="1"
+											class="app-input w-full"
+											value={piece.quantity}
+											oninput={(event) =>
+												updatePiece(piece.id, { quantity: Number(event.currentTarget.value) })}
+										/>
+									</td>
+									<td>
+										<button
+											type="button"
+											class="app-button-secondary min-h-9 w-full px-2 text-xs"
+											onclick={() => removePiece(piece.id)}
+										>
+											Quitar
+										</button>
+									</td>
+								</tr>
+							{/each}
+						</tbody>
+					</table>
+				</div>
 			</div>
 
 			{#if selectedSuggestion}
@@ -213,16 +207,18 @@
 			{/if}
 		</div>
 
-		<aside class="rounded-md border border-stone-200 bg-white p-4 shadow-sm">
-			<p class="text-sm font-bold text-stone-500">Sugerencias</p>
-			<h3 class="text-xl font-black text-stone-950">Mejor pieza disponible</h3>
+		<aside class="app-panel p-4">
+			<p class="app-kicker">Sugerencias</p>
+			<h3 class="mt-1 text-xl font-black text-slate-950 uppercase">Mejor pieza disponible</h3>
 
 			{#if created}
-				<p class="mt-3 text-sm font-bold text-emerald-700">Pedido generado.</p>
+				<p class="app-badge mt-3 border-emerald-200 bg-emerald-50 text-emerald-700">
+					Pedido generado
+				</p>
 			{/if}
 
 			{#if suggestions.length === 0}
-				<p class="mt-4 rounded-md bg-amber-50 p-4 text-sm font-semibold text-amber-900">
+				<p class="mt-4 border border-amber-200 bg-amber-50 p-4 text-sm font-bold text-amber-900">
 					No hay piezas disponibles donde entre este trabajo completo.
 				</p>
 			{:else}
@@ -230,10 +226,10 @@
 					{#each suggestions.slice(0, 5) as suggestion (suggestion.stockPiece.id)}
 						<label
 							class={[
-								'grid cursor-pointer gap-1 rounded-md border p-3 transition',
+								'grid cursor-pointer gap-1 border p-3 transition',
 								selectedStockPieceId === suggestion.stockPiece.id
-									? 'border-emerald-700 bg-emerald-50'
-									: 'border-stone-200 hover:border-stone-400'
+									? 'border-emerald-800 bg-emerald-50'
+									: 'border-slate-200 bg-white hover:border-slate-400'
 							]}
 						>
 							<input
@@ -242,13 +238,13 @@
 								bind:group={selectedStockPieceId}
 								value={suggestion.stockPiece.id}
 							/>
-							<span class="font-black text-stone-950">
-								{suggestion.stockPiece.kind} · {formatMeasure(
+							<span class="font-black text-slate-950">
+								{suggestion.stockPiece.kind} / {formatMeasure(
 									suggestion.stockPiece.lengthMm,
 									suggestion.stockPiece.widthMm
 								)}
 							</span>
-							<span class="text-sm text-stone-600">
+							<span class="text-sm text-slate-500">
 								Desperdicio {formatArea(suggestion.simulation.wasteAreaCm2)}
 							</span>
 						</label>

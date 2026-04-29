@@ -2,6 +2,7 @@
 	import MaterialSelect from '$lib/components/MaterialSelect.svelte';
 	import { stockStore } from '$lib/stores/stock';
 	import type { MaterialId, PieceStatus } from '$lib/types';
+	import { PackagePlus } from 'lucide-svelte';
 
 	let materialId = $state<MaterialId>('material-1');
 	let quantity = $state(1);
@@ -23,70 +24,52 @@
 	}
 </script>
 
-<section class="mx-auto grid max-w-3xl gap-5">
+<section class="mx-auto grid max-w-4xl gap-5">
 	<div>
-		<p class="text-sm font-bold tracking-wide text-emerald-700 uppercase">Ingreso</p>
-		<h2 class="text-3xl font-black text-stone-950">Cargar stock inicial</h2>
+		<p class="app-kicker">Ingreso</p>
+		<h2 class="app-title">Cargar stock inicial</h2>
 	</div>
 
 	<form
-		class="grid gap-4 rounded-md border border-stone-200 bg-white p-4 shadow-sm"
+		class="app-panel grid gap-5 p-5"
 		onsubmit={(event) => {
 			event.preventDefault();
 			saveStock();
 		}}
 	>
-		<MaterialSelect bind:value={materialId} />
-
-		<div class="grid gap-4 md:grid-cols-3">
-			<label class="grid gap-1 text-sm font-semibold text-stone-700">
-				<span>Cantidad</span>
-				<input
-					bind:value={quantity}
-					type="number"
-					min="1"
-					class="min-h-11 rounded-md border border-stone-300 px-3 text-base"
-				/>
-			</label>
-			<label class="grid gap-1 text-sm font-semibold text-stone-700">
-				<span>Largo mm</span>
-				<input
-					bind:value={lengthMm}
-					type="number"
-					min="1"
-					class="min-h-11 rounded-md border border-stone-300 px-3 text-base"
-				/>
-			</label>
-			<label class="grid gap-1 text-sm font-semibold text-stone-700">
-				<span>Ancho mm</span>
-				<input
-					bind:value={widthMm}
-					type="number"
-					min="1"
-					class="min-h-11 rounded-md border border-stone-300 px-3 text-base"
-				/>
+		<div class="grid gap-4 md:grid-cols-[1fr_180px]">
+			<MaterialSelect bind:value={materialId} />
+			<label class="app-label">
+				<span>Estado inicial</span>
+				<select bind:value={status} class="app-input">
+					<option value="bueno">Bueno</option>
+					<option value="malo">Malo</option>
+				</select>
 			</label>
 		</div>
 
-		<label class="grid gap-1 text-sm font-semibold text-stone-700">
-			<span>Estado inicial</span>
-			<select
-				bind:value={status}
-				class="min-h-11 rounded-md border border-stone-300 bg-white px-3 text-base"
-			>
-				<option value="bueno">Bueno</option>
-				<option value="malo">Malo</option>
-			</select>
-		</label>
+		<div class="grid gap-4 md:grid-cols-3">
+			<label class="app-label">
+				<span>Cantidad</span>
+				<input bind:value={quantity} type="number" min="1" class="app-input" />
+			</label>
+			<label class="app-label">
+				<span>Largo mm</span>
+				<input bind:value={lengthMm} type="number" min="1" class="app-input" />
+			</label>
+			<label class="app-label">
+				<span>Ancho mm</span>
+				<input bind:value={widthMm} type="number" min="1" class="app-input" />
+			</label>
+		</div>
 
-		<div class="flex flex-wrap items-center gap-3">
-			<button
-				class="min-h-11 rounded-md bg-emerald-900 px-5 text-sm font-black text-white hover:bg-emerald-800"
-			>
+		<div class="flex flex-wrap items-center gap-3 border-t border-slate-200 pt-4">
+			<button class="app-button-primary">
+				<PackagePlus size={18} />
 				Agregar al stock
 			</button>
 			{#if saved}
-				<p class="text-sm font-bold text-emerald-700">Stock agregado.</p>
+				<p class="app-badge border-emerald-200 bg-emerald-50 text-emerald-700">Stock agregado</p>
 			{/if}
 		</div>
 	</form>

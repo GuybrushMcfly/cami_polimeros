@@ -46,9 +46,9 @@
 	</section>
 {:else if !stockPiece}
 	<section class="rounded-md border border-stone-200 bg-white p-5 shadow-sm">
-		<h2 class="text-2xl font-black text-stone-950">La pieza original ya no esta disponible</h2>
+		<h2 class="text-2xl font-black text-stone-950">La pieza original ya no está disponible</h2>
 		<p class="mt-2 text-stone-600">
-			El pedido existe, pero no se encontro la pieza de stock asociada.
+			El pedido existe, pero no se encontró la pieza de stock asociada.
 		</p>
 	</section>
 {:else}
